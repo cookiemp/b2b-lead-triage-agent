@@ -2,15 +2,15 @@
 
 **Live Demo:** [Operations Inbox](https://b2b-lead-triage-agent.vercel.app) · [Public Intake Form](https://b2b-lead-triage-agent.vercel.app/submit)
 
-A production-oriented B2B AI Operations workflow built on a **\$0/month stack** (Next.js 15 App Router, TypeScript, Zod v4, Jina Reader, Google Gemini Flash, Supabase PostgreSQL, and Langfuse OpenTelemetry).
+A production-oriented B2B AI Operations workflow built on a **\$0/month stack** (Next.js 15 App Router, TypeScript, Zod v4, Jina Reader, Google Gemini Flash, Supabase PostgreSQL, Langfuse OpenTelemetry, HubSpot CRM v3, n8n, and Resend).
 
-It ingests messy inbound B2B inquiries, enriches the prospect's domain, classifies intent and ICP fit with structured JSON guardrails, auto-routes high-confidence leads, auto-rejects high-confidence spam, and pauses ambiguous, degraded, or adversarial leads in a **Human Approval Queue** without ever dropping an inbound lead.
+It ingests messy inbound B2B inquiries, enriches the prospect's domain, classifies intent and ICP fit with structured JSON guardrails, auto-routes high-confidence leads, auto-rejects high-confidence spam, pauses ambiguous, degraded, or adversarial leads in a **Human Approval Queue**, syncs qualified and approved leads idempotently to **HubSpot CRM** (Contact + Note), and dispatches **Resend** email alerts (built-in or orchestrated via **n8n**) without ever dropping an inbound lead.
 
 ---
 
 ## Application Views
 
-- **`/` (Operations Inbox):** 3-pane workspace with monochrome navigation rail and live queue counts (`All leads`, `Needs review`, `Auto-routed`, `Approved`, `Auto-rejected`, `Rejected`), searchable lead list with keyboard navigation (`J` / `K` / `↑` / `↓` with auto-scroll), lead inspector with editable reply composer, inline `Approve` / `Reject` actions, `audit_logs` timeline, raw JSON toggle, Langfuse trace ID copy, and a **New lead** (`N`) slide-over drawer with 4 one-click test examples.
+- **`/` (Operations Inbox):** 3-pane workspace with monochrome navigation rail and live queue counts (`All leads`, `Needs review`, `Auto-routed`, `Approved`, `Auto-rejected`, `Rejected`), searchable lead list with keyboard navigation (`J` / `K` / `↑` / `↓` with auto-scroll), lead inspector with editable reply composer, inline `Approve` / `Reject` actions, HubSpot CRM sync status, `audit_logs` timeline, raw JSON toggle, Langfuse trace ID copy, and a **New lead** (`N`) slide-over drawer with 4 one-click test examples.
 - **`/submit` (Public Client Intake Form):** Standalone "Contact sales" form feeding directly into `POST /api/triage` and the live inbox.
 
 ---
@@ -21,7 +21,7 @@ It ingests messy inbound B2B inquiries, enriches the prospect's domain, classifi
 flowchart LR
     subgraph Boundary["Next.js App Router (Vercel)"]
         UI["Operations Inbox (/)\nPublic Intake Form (/submit)"]
-        WH["Programmatic Webhook / n8n\n(X-Webhook-Secret)"]
+        WH["n8n Workflow / Webhook\n(X-Webhook-Secret)"]
         API_T["POST /api/triage\nmaxDuration = 30"]
         API_L["GET /api/leads\nPATCH /api/leads/[id]"]
     end
@@ -32,12 +32,15 @@ flowchart LR
         ENRICH["enrichment.ts\nJina Reader (5.5s timeout)"]
         LLM["llm.ts\nGemini Fallback Chain + Cooldown\n6s Timeout · 1 Repair Retry"]
         ROUTE["router.ts\n7-Priority Deterministic Policy"]
+        SYNC["hubspot.ts + notify.ts\nCRM Upsert + Note · Email Alerts"]
     end
 
     subgraph External["External Services ($0 Stack)"]
         JINA["r.jina.ai"]
         GEM["Gemini Flash Pool\n3.8 -> 3.7 -> 3.6 -> 3.5 -> 2.5"]
         DB["Supabase Postgres\nleads + audit_logs (RLS)"]
+        HS["HubSpot CRM v3\nContact Upsert + Note (202)"]
+        RESEND["Resend Email\nSales & Review Alerts"]
         LF["Langfuse Cloud\nOTLP/JSON via after()"]
     end
 
@@ -48,8 +51,13 @@ flowchart LR
     API_T --> ENRICH --> JINA
     API_T --> LLM --> GEM
     API_T --> ROUTE --> DB
-    API_T -. "after() flush" .-> LF
+    API_T -. "after() auto_routed" .-> SYNC
     API_L --> DB
+    API_L -- "approved" --> SYNC
+    SYNC --> HS
+    SYNC --> RESEND
+    API_T -. "after() flush" .-> LF
+    SYNC -. "OTLP span" .-> LF
 ```
 
 ---
