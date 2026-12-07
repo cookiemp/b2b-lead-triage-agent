@@ -45,7 +45,7 @@ export function HeroRotatingPhrase() {
 
     const interval = window.setInterval(() => {
       setIndex((prev) => (prev + 1) % PHRASES.length);
-    }, 3400);
+    }, 2200);
 
     return () => window.clearInterval(interval);
   }, []);
@@ -67,7 +67,7 @@ export function HeroRotatingPhrase() {
           <span
             key={phrase.key}
             aria-hidden={!isCurrent}
-            className="col-start-1 row-start-1 whitespace-nowrap transition-[transform,opacity,filter] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]"
+            className="col-start-1 row-start-1 whitespace-nowrap transition-[transform,opacity,filter] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]"
             style={{
               opacity: isCurrent ? 1 : 0,
               filter: isCurrent ? "blur(0px)" : "blur(4px)",
