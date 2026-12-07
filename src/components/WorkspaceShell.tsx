@@ -207,9 +207,12 @@ export function WorkspaceShell() {
       {/* Pane 1: Monochrome Navigation Rail */}
       <aside className="flex shrink-0 flex-col border-b border-[#ececef] bg-[#fafafa] lg:w-[216px] lg:border-r lg:border-b-0">
         <div className="flex h-12 items-center justify-between border-b border-[#ececef] px-4">
-          <span className="text-[13px] font-semibold tracking-[-0.01em] text-[#111113]">
+          <Link
+            href="/"
+            className="text-[13px] font-semibold tracking-[-0.01em] text-[#111113] transition-colors hover:text-[#52525b]"
+          >
             Lead Triage
-          </span>
+          </Link>
         </div>
 
         <div className="p-3">
@@ -261,6 +264,13 @@ export function WorkspaceShell() {
         </nav>
 
         <div className="hidden border-t border-[#ececef] px-3 py-3 text-[11px] text-[#71717a] lg:block">
+          <Link
+            href="/"
+            className="mb-1 flex items-center justify-between rounded-md px-2 py-1.5 text-xs font-medium text-[#52525b] transition-colors hover:bg-[#f1f1f4] hover:text-[#111113]"
+          >
+            <span>Architecture overview</span>
+            <ArrowUpRight className="h-3.5 w-3.5 text-[#71717a]" />
+          </Link>
           <Link
             href="/submit"
             className="mb-2.5 flex items-center justify-between rounded-md px-2 py-1.5 text-xs font-medium text-[#52525b] transition-colors hover:bg-[#f1f1f4] hover:text-[#111113]"

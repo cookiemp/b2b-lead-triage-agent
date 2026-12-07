@@ -128,7 +128,7 @@ export function PublicIntakeForm() {
 
         <div className="mt-6 flex flex-wrap items-center gap-3">
           <Link
-            href="/"
+            href="/inbox"
             className="inline-flex items-center gap-1.5 rounded-md bg-[#111113] px-4 py-2 text-xs font-medium text-[#ffffff] transition-colors hover:bg-[#27272a]"
           >
             <span>Open in Triage Inbox</span>

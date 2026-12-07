@@ -1,6 +1,6 @@
 # B2B Inbound Lead Triage & Enrichment Agent
 
-**Live Demo:** [Operations Inbox](https://b2b-lead-triage-agent.vercel.app) · [Public Intake Form](https://b2b-lead-triage-agent.vercel.app/submit)
+**Live Demo:** [Overview](https://b2b-lead-triage-agent.vercel.app) · [Operations Inbox](https://b2b-lead-triage-agent.vercel.app/inbox) · [Public Intake Form](https://b2b-lead-triage-agent.vercel.app/submit)
 
 A production-oriented B2B AI Operations workflow built on a **\$0/month stack** (Next.js 15 App Router, TypeScript, Zod v4, Jina Reader, Google Gemini Flash, Supabase PostgreSQL, Langfuse OpenTelemetry, HubSpot CRM v3, n8n, and Resend).
 
@@ -10,7 +10,8 @@ It ingests messy inbound B2B inquiries, enriches the prospect's domain, classifi
 
 ## Application Views
 
-- **`/` (Operations Inbox):** 3-pane workspace with monochrome navigation rail and live queue counts (`All leads`, `Needs review`, `Auto-routed`, `Approved`, `Auto-rejected`, `Rejected`), searchable lead list with keyboard navigation (`J` / `K` / `↑` / `↓` with auto-scroll), lead inspector with editable reply composer, inline `Approve` / `Reject` actions, HubSpot CRM sync status, `audit_logs` timeline, raw JSON toggle, Langfuse trace ID copy, and a **New lead** (`N`) slide-over drawer with 4 one-click test examples.
+- **`/` (Overview & Interactive Architecture):** Explains the end-to-end B2B triage pipeline with an interactive 5-stage Pipeline Explorer, a 60-second self-test guide, n8n/HubSpot/Langfuse breakdown, and the 20-case evaluation table.
+- **`/inbox` (Operations Inbox):** 3-pane workspace with monochrome navigation rail and live queue counts (`All leads`, `Needs review`, `Auto-routed`, `Approved`, `Auto-rejected`, `Rejected`), searchable lead list with keyboard navigation (`J` / `K` / `↑` / `↓` with auto-scroll), lead inspector with editable reply composer, inline `Approve` / `Reject` actions, HubSpot CRM sync status, `audit_logs` timeline, raw JSON toggle, Langfuse trace ID copy, and a **New lead** (`N`) slide-over drawer with 4 one-click test examples.
 - **`/submit` (Public Client Intake Form):** Standalone "Contact sales" form feeding directly into `POST /api/triage` and the live inbox.
 
 ---

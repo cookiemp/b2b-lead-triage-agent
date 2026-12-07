@@ -13,11 +13,14 @@ export default function SubmitLeadPage() {
     <div className="min-h-screen bg-[#fafafa]">
       <header className="border-b border-[#ececef] bg-[#ffffff]">
         <div className="mx-auto flex h-12 max-w-2xl items-center justify-between px-6">
-          <span className="text-[13px] font-semibold tracking-[-0.01em] text-[#111113]">
-            Lead Triage
-          </span>
           <Link
             href="/"
+            className="text-[13px] font-semibold tracking-[-0.01em] text-[#111113] transition-colors hover:text-[#52525b]"
+          >
+            Lead Triage
+          </Link>
+          <Link
+            href="/inbox"
             className="inline-flex items-center gap-1.5 text-xs text-[#52525b] transition-colors hover:text-[#111113]"
           >
             <ArrowLeft className="h-3.5 w-3.5" />

@@ -138,7 +138,7 @@ export async function sendLeadAlert(
   const fetchFn = options.fetchFn ?? fetch;
   const timeoutMs = options.timeoutMs ?? DEFAULT_NOTIFY_TIMEOUT_MS;
   const appBaseUrl =
-    options.appBaseUrl ?? "https://b2b-lead-triage-agent.vercel.app";
+    options.appBaseUrl ?? "https://b2b-lead-triage-agent.vercel.app/inbox";
   const content = buildAlertContent(response, appBaseUrl);
 
   const controller = new AbortController();
