@@ -213,6 +213,13 @@ export function WorkspaceShell() {
           >
             Lead Triage
           </Link>
+          <Link
+            href="/submit"
+            className="inline-flex items-center gap-1 text-xs font-medium text-[#52525b] transition-colors hover:text-[#111113] lg:hidden"
+          >
+            <span>Intake form</span>
+            <ArrowUpRight className="h-3.5 w-3.5 text-[#71717a]" />
+          </Link>
         </div>
 
         <div className="p-3">
@@ -292,7 +299,7 @@ export function WorkspaceShell() {
       </aside>
 
       {/* Pane 2: Center Inbox List */}
-      <section className="flex min-h-[300px] shrink-0 flex-col border-b border-[#ececef] bg-[#ffffff] lg:w-[336px] lg:border-r lg:border-b-0 xl:w-[360px]">
+      <section className="flex max-h-[340px] min-h-[240px] shrink-0 flex-col border-b border-[#ececef] bg-[#ffffff] lg:max-h-none lg:min-h-0 lg:w-[336px] lg:border-r lg:border-b-0 xl:w-[360px]">
         <div className="flex h-12 shrink-0 items-center justify-between border-b border-[#ececef] px-4">
           <div className="flex items-center gap-2">
             <h1 className="text-xs font-semibold text-[#111113]">

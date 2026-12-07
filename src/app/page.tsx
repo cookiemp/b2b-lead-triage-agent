@@ -53,10 +53,10 @@ export default function HomePage() {
     <div className="min-h-screen bg-[#ffffff] text-[#111113]">
       {/* Compact single-line header */}
       <header className="sticky top-0 z-30 border-b border-[#ececef] bg-[#ffffff]/95">
-        <div className="mx-auto flex h-14 max-w-5xl items-center justify-between px-6">
+        <div className="mx-auto flex h-14 max-w-5xl items-center justify-between px-4 sm:px-6">
           <Link
             href="/"
-            className="inline-flex items-center gap-2.5 text-[15px] font-semibold tracking-[-0.02em] text-[#111113]"
+            className="inline-flex shrink-0 items-center gap-2 text-[15px] font-semibold tracking-[-0.02em] text-[#111113]"
           >
             <svg
               width="20"
@@ -94,13 +94,13 @@ export default function HomePage() {
 
           <nav
             aria-label="Primary navigation"
-            className="flex items-center gap-6 text-[13px] font-medium text-[#52525b]"
+            className="flex items-center gap-4 text-[13px] font-medium text-[#52525b] sm:gap-6"
           >
             <Link
               href="/inbox"
               className="transition-colors duration-150 hover:text-[#111113]"
             >
-              Operations Inbox
+              <span className="hidden sm:inline">Operations </span>Inbox
             </Link>
             <Link
               href="/submit"
@@ -121,11 +121,11 @@ export default function HomePage() {
         </div>
       </header>
 
-      <main className="mx-auto max-w-5xl px-6">
+      <main className="mx-auto max-w-5xl px-4 sm:px-6">
         {/* Hero + Fused Isometric Hairline Architecture Workbench */}
-        <section className="pt-14 pb-16 sm:pt-20 sm:pb-20">
+        <section className="pt-10 pb-14 sm:pt-20 sm:pb-20">
           <div className="mx-auto max-w-3xl text-center">
-            <h1 className="text-[clamp(2.25rem,4.8vw,3.5rem)] leading-[1.12] font-semibold tracking-[-0.03em] text-[#111113]">
+            <h1 className="text-[clamp(1.6rem,6.2vw,3.5rem)] leading-[1.12] font-semibold tracking-[-0.03em] text-[#111113]">
               <span className="block">Inbound B2B lead triage with</span>
               <HeroRotatingPhrase />
             </h1>
@@ -245,64 +245,71 @@ export default function HomePage() {
             </a>
           </div>
 
-          <div className="mt-8 overflow-x-auto rounded-lg border border-[#ececef] bg-[#fafafa] p-5 sm:p-6">
-            <div className="min-w-[640px]">
-              <div className="grid grid-cols-[1fr_24px_1.15fr_24px_1.05fr_24px_1.35fr] items-center gap-y-2 text-[12px]">
-                <div className="rounded-md border border-[#e4e4e7] bg-[#ffffff] px-3 py-2.5">
-                  <div className="font-medium text-[#111113]">
-                    Inbound Webhook
-                  </div>
-                  <div className="mt-0.5 text-[11px] text-[#71717a]">
-                    n8n Cloud trigger
-                  </div>
+          <div className="mt-8 rounded-lg border border-[#ececef] bg-[#fafafa] p-4 sm:p-6">
+            <div className="grid grid-cols-1 items-center gap-2 text-[12px] md:grid-cols-[1fr_24px_1.15fr_24px_1.05fr_24px_1.35fr]">
+              <div className="rounded-md border border-[#e4e4e7] bg-[#ffffff] px-3 py-2.5">
+                <div className="font-medium text-[#111113]">
+                  Inbound Webhook
                 </div>
-
-                <div className="text-center font-mono text-[#a1a1aa]">→</div>
-
-                <div className="rounded-md border border-[#111113] bg-[#ffffff] px-3 py-2.5">
-                  <div className="font-medium text-[#111113]">
-                    Call Triage API
-                  </div>
-                  <div className="mt-0.5 text-[11px] text-[#71717a]">
-                    Authenticated · 3x retry
-                  </div>
+                <div className="mt-0.5 text-[11px] text-[#71717a]">
+                  n8n Cloud trigger
                 </div>
+              </div>
 
-                <div className="text-center font-mono text-[#a1a1aa]">→</div>
+              <div className="text-center font-mono text-[#a1a1aa]">
+                <span className="md:hidden">↓</span>
+                <span className="hidden md:inline">→</span>
+              </div>
 
-                <div className="rounded-md border border-[#e4e4e7] bg-[#ffffff] px-3 py-2.5">
-                  <div className="font-medium text-[#111113]">
-                    Route by Status
-                  </div>
-                  <div className="mt-0.5 text-[11px] text-[#71717a]">
-                    4-way switch
-                  </div>
+              <div className="rounded-md border border-[#111113] bg-[#ffffff] px-3 py-2.5">
+                <div className="font-medium text-[#111113]">
+                  Call Triage API
                 </div>
+                <div className="mt-0.5 text-[11px] text-[#71717a]">
+                  Authenticated · 3x retry
+                </div>
+              </div>
 
-                <div className="text-center font-mono text-[#a1a1aa]">→</div>
+              <div className="text-center font-mono text-[#a1a1aa]">
+                <span className="md:hidden">↓</span>
+                <span className="hidden md:inline">→</span>
+              </div>
 
-                <div className="space-y-1.5">
-                  <div className="flex items-center justify-between rounded border border-[#e4e4e7] bg-[#ffffff] px-3 py-1.5">
-                    <span className="inline-flex items-center gap-1.5 font-medium text-[#111113]">
-                      <span className="h-1.5 w-1.5 rounded-full bg-[#16a34a]" />
-                      Email Sales Alert
-                    </span>
-                    <span className="text-[11px] text-[#71717a]">Resend</span>
-                  </div>
-                  <div className="flex items-center justify-between rounded border border-[#e4e4e7] bg-[#ffffff] px-3 py-1.5">
-                    <span className="inline-flex items-center gap-1.5 font-medium text-[#111113]">
-                      <span className="h-1.5 w-1.5 rounded-full bg-[#d97706]" />
-                      Email Review Alert
-                    </span>
-                    <span className="text-[11px] text-[#71717a]">Resend</span>
-                  </div>
-                  <div className="flex items-center justify-between rounded border border-[#ececef] bg-[#ffffff] px-3 py-1.5 text-[#71717a]">
-                    <span className="inline-flex items-center gap-1.5">
-                      <span className="h-1.5 w-1.5 rounded-full bg-[#a1a1aa]" />
-                      Silent Spam Archive
-                    </span>
-                    <span className="text-[11px]">No alert</span>
-                  </div>
+              <div className="rounded-md border border-[#e4e4e7] bg-[#ffffff] px-3 py-2.5">
+                <div className="font-medium text-[#111113]">
+                  Route by Status
+                </div>
+                <div className="mt-0.5 text-[11px] text-[#71717a]">
+                  4-way switch
+                </div>
+              </div>
+
+              <div className="text-center font-mono text-[#a1a1aa]">
+                <span className="md:hidden">↓</span>
+                <span className="hidden md:inline">→</span>
+              </div>
+
+              <div className="space-y-1.5">
+                <div className="flex items-center justify-between rounded border border-[#e4e4e7] bg-[#ffffff] px-3 py-1.5">
+                  <span className="inline-flex items-center gap-1.5 font-medium text-[#111113]">
+                    <span className="h-1.5 w-1.5 rounded-full bg-[#16a34a]" />
+                    Email Sales Alert
+                  </span>
+                  <span className="text-[11px] text-[#71717a]">Resend</span>
+                </div>
+                <div className="flex items-center justify-between rounded border border-[#e4e4e7] bg-[#ffffff] px-3 py-1.5">
+                  <span className="inline-flex items-center gap-1.5 font-medium text-[#111113]">
+                    <span className="h-1.5 w-1.5 rounded-full bg-[#d97706]" />
+                    Email Review Alert
+                  </span>
+                  <span className="text-[11px] text-[#71717a]">Resend</span>
+                </div>
+                <div className="flex items-center justify-between rounded border border-[#ececef] bg-[#ffffff] px-3 py-1.5 text-[#71717a]">
+                  <span className="inline-flex items-center gap-1.5">
+                    <span className="h-1.5 w-1.5 rounded-full bg-[#a1a1aa]" />
+                    Silent Spam Archive
+                  </span>
+                  <span className="text-[11px]">No alert</span>
                 </div>
               </div>
             </div>
@@ -347,28 +354,35 @@ export default function HomePage() {
             and prompt-injection attempts.
           </p>
 
-          <div className="mt-8 overflow-x-auto">
+          <div className="mt-8">
             <table className="w-full border-collapse text-left">
               <thead>
                 <tr className="border-b border-[#e4e4e7] text-[13px] font-medium text-[#71717a]">
-                  <th className="py-3 pr-6 font-medium">Metric</th>
-                  <th className="py-3 pr-6 font-medium">Measured result</th>
-                  <th className="py-3 font-medium">Notes</th>
+                  <th className="py-3 pr-4 font-medium sm:pr-6">Metric</th>
+                  <th className="py-3 text-right font-medium sm:pr-6 sm:text-left">
+                    Measured result
+                  </th>
+                  <th className="hidden py-3 font-medium sm:table-cell">
+                    Notes
+                  </th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-[#ececef] text-[15px]">
                 {EVAL_ROWS.map((row) => (
                   <tr key={row.metric}>
-                    <td className="py-3.5 pr-6 font-medium text-[#111113]">
-                      {row.metric}
+                    <td className="py-3.5 pr-4 align-top font-medium text-[#111113] sm:pr-6 sm:align-middle">
+                      <div>{row.metric}</div>
+                      <div className="mt-1 text-[12px] font-normal leading-snug text-[#71717a] sm:hidden">
+                        {row.detail}
+                      </div>
                     </td>
-                    <td className="py-3.5 pr-6">
-                      <div className="flex items-center gap-3">
+                    <td className="py-3.5 text-right align-top sm:pr-6 sm:text-left sm:align-middle">
+                      <div className="flex items-center justify-end gap-3 sm:justify-start">
                         <span className="min-w-[72px] font-semibold tabular-nums text-[#111113]">
                           {row.result}
                         </span>
                         {row.ratio !== null && (
-                          <div className="hidden h-1.5 w-20 overflow-hidden rounded-full bg-[#ececef] sm:block">
+                          <div className="hidden h-1.5 w-20 overflow-hidden rounded-full bg-[#ececef] md:block">
                             <div
                               className="h-full bg-[#111113]"
                               style={{ width: `${row.ratio}%` }}
@@ -377,7 +391,7 @@ export default function HomePage() {
                         )}
                       </div>
                     </td>
-                    <td className="py-3.5 text-[13px] text-[#52525b]">
+                    <td className="hidden py-3.5 text-[13px] text-[#52525b] sm:table-cell">
                       {row.detail}
                     </td>
                   </tr>

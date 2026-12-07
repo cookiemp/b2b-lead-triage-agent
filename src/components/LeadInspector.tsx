@@ -251,7 +251,7 @@ export function LeadInspector({
   return (
     <div className="flex min-h-0 flex-1 flex-col bg-[#ffffff]">
       {/* Top 48px Action Bar */}
-      <div className="flex h-12 shrink-0 items-center justify-between gap-3 border-b border-[#ececef] px-6">
+      <div className="flex h-12 shrink-0 items-center justify-between gap-2 border-b border-[#ececef] px-4 sm:gap-3 sm:px-6">
         <div className="flex min-w-0 items-center gap-2 text-xs">
           <span
             className={`h-1.5 w-1.5 shrink-0 rounded-full ${statusInfo.dotClass}`}
@@ -304,7 +304,7 @@ export function LeadInspector({
 
           {isReviewable && (
             <>
-              <div className="mx-1 h-4 w-px bg-[#ececef]" />
+              <div className="mx-0.5 hidden h-4 w-px bg-[#ececef] sm:mx-1 sm:block" />
               <button
                 type="button"
                 disabled={acting !== null}

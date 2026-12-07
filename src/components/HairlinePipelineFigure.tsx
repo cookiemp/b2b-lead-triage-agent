@@ -508,7 +508,7 @@ export function HairlinePipelineFigure() {
         <div
           onPointerEnter={() => setIsStageHovered(true)}
           onPointerLeave={() => setIsStageHovered(false)}
-          className="relative flex min-h-[390px] items-center justify-center p-4 select-none sm:p-6"
+          className="relative flex min-h-[250px] items-center justify-center p-3 select-none sm:min-h-[340px] sm:p-6 lg:min-h-[390px]"
         >
           <svg
             viewBox="0 0 620 380"
@@ -750,7 +750,7 @@ export function HairlinePipelineFigure() {
                   role="tab"
                   aria-selected={isActive}
                   onClick={() => setActiveId(stage.id)}
-                  className={`cursor-pointer border-b-2 px-2.5 py-3 text-center text-[12px] font-medium transition-colors duration-150 ${
+                  className={`cursor-pointer border-b-2 px-1.5 py-2.5 text-center text-[11px] font-medium whitespace-nowrap transition-colors duration-150 sm:px-2.5 sm:py-3 sm:text-[12px] ${
                     isActive
                       ? "border-[#111113] bg-[#fafafa] text-[#111113]"
                       : "border-transparent text-[#71717a] hover:bg-[#fafafa]/60 hover:text-[#111113]"
