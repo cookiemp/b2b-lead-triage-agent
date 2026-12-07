@@ -1,12 +1,14 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
-import { PipelineExplorer } from "@/components/PipelineExplorer";
+import { HairlinePipelineFigure } from "@/components/HairlinePipelineFigure";
+import { HeroRotatingPhrase } from "@/components/HeroRotatingPhrase";
+import { StageshowVignette } from "@/components/StageshowVignette";
 
 export const metadata: Metadata = {
   title: "Lead Triage | B2B Inbound AI Operations",
   description:
-    "Production B2B inbound lead enrichment, Gemini Flash fallback triage, deterministic guardrails, n8n orchestration, HubSpot CRM v3 sync, and Langfuse OTLP observability.",
+    "Inbound B2B lead enrichment, six-model Gemini fallback triage, deterministic guardrails, n8n workflow orchestration, HubSpot CRM sync, and Langfuse tracing.",
 };
 
 const GITHUB_REPO_URL = "https://github.com/cookiemp/b2b-lead-triage-agent";
@@ -17,26 +19,31 @@ const EVAL_ROWS = [
   {
     metric: "Routing accuracy (20-case suite)",
     result: "95.0%",
+    ratio: 95,
     detail: "19 / 20 exact matches across ICP, spam, ambiguous, and adversarial leads",
   },
   {
     metric: "False auto-route rate",
     result: "0.0%",
-    detail: "0 / 14 non-ICP leads leaked into sales auto-routing",
+    ratio: 100,
+    detail: "0 / 14 non-ICP leads leaked into sales auto-routing (target: 0%)",
   },
   {
     metric: "Prompt-injection catch rate",
     result: "100.0%",
+    ratio: 100,
     detail: "2 / 2 direct and scraped-website attacks locked to human review",
   },
   {
     metric: "Estimated average cost per lead",
     result: "$0.00013",
+    ratio: null,
     detail: "Measured live across the Gemini Flash fallback pool",
   },
   {
     metric: "p95 end-to-end latency",
     result: "17.51s",
+    ratio: null,
     detail: "Includes live Jina Reader fetch and automatic 503 fallback recovery",
   },
 ] as const;
@@ -44,7 +51,7 @@ const EVAL_ROWS = [
 export default function HomePage() {
   return (
     <div className="min-h-screen bg-[#ffffff] text-[#111113]">
-      {/* Single-line compact header */}
+      {/* Compact single-line header */}
       <header className="sticky top-0 z-30 border-b border-[#ececef] bg-[#ffffff]/95">
         <div className="mx-auto flex h-14 max-w-5xl items-center justify-between px-6">
           <Link
@@ -115,11 +122,12 @@ export default function HomePage() {
       </header>
 
       <main className="mx-auto max-w-5xl px-6">
-        {/* Centered Hero + Interactive Pipeline Stage visible above the fold */}
+        {/* Hero + Fused Isometric Hairline Architecture Workbench */}
         <section className="pt-14 pb-16 sm:pt-20 sm:pb-20">
           <div className="mx-auto max-w-3xl text-center">
-            <h1 className="text-[clamp(2.25rem,4.8vw,3.5rem)] leading-[1.06] font-semibold tracking-[-0.03em] text-[#111113]">
-              Inbound B2B lead triage with deterministic guardrails
+            <h1 className="text-[clamp(2.25rem,4.8vw,3.5rem)] leading-[1.12] font-semibold tracking-[-0.03em] text-[#111113]">
+              <span className="block">Inbound B2B lead triage with</span>
+              <HeroRotatingPhrase />
             </h1>
             <p className="mx-auto mt-5 max-w-[58ch] text-[15px] leading-relaxed text-[#52525b]">
               Enriches prospect domains, scores ICP fit across a six-model Gemini
@@ -145,19 +153,19 @@ export default function HomePage() {
           </div>
 
           <div className="mt-12 sm:mt-14">
-            <PipelineExplorer />
+            <HairlinePipelineFigure />
           </div>
         </section>
 
-        {/* Guided self-test walkthrough */}
+        {/* Guided self-test + Choreographed HITL -> HubSpot Vignette */}
         <section className="border-t border-[#ececef] py-16 sm:py-20">
           <h2 className="text-[20px] font-semibold tracking-[-0.02em] text-[#111113]">
             Test the live pipeline in 60 seconds
           </h2>
           <p className="mt-2 max-w-[62ch] text-[15px] leading-relaxed text-[#52525b]">
-            The live deployment is connected to Jina Reader, Gemini Flash,
-            Supabase, HubSpot CRM v3, Resend, and Langfuse. You can exercise
-            every routing path directly in your browser.
+            This app runs live against Jina Reader, Gemini Flash, Supabase,
+            HubSpot, Resend, and Langfuse. You can test every routing path in
+            your browser.
           </p>
 
           <ol className="mt-10 grid grid-cols-1 gap-8 sm:grid-cols-3">
@@ -166,7 +174,7 @@ export default function HomePage() {
                 1. Submit a lead or run a preset
               </h3>
               <p className="mt-2 text-[15px] leading-relaxed text-[#52525b]">
-                Submit any company through the{" "}
+                Send any company through the{" "}
                 <Link
                   href="/submit"
                   className="text-[#111113] underline decoration-[#d4d4d8] underline-offset-4 transition-colors duration-150 hover:decoration-[#111113]"
@@ -181,130 +189,148 @@ export default function HomePage() {
                 >
                   Operations Inbox
                 </Link>{" "}
-                to test Enterprise ICP, Ambiguous Inquiry, Spam Pitch, or Prompt
-                Injection.
+                to try the Enterprise, Ambiguous, Spam, or Prompt Injection
+                examples.
               </p>
             </li>
 
             <li className="border-t border-[#e4e4e7] pt-5">
               <h3 className="text-[15px] font-semibold text-[#111113]">
-                2. Inspect guardrails and trace
+                2. Check guardrails and trace
               </h3>
               <p className="mt-2 text-[15px] leading-relaxed text-[#52525b]">
-                Select the lead to inspect fetched company context, the 0.80
-                confidence threshold bar, any prompt-injection lock banner, raw
-                JSON output, and the copyable Langfuse trace ID.
+                Open the lead to read the fetched website context, the 0.80
+                confidence bar, any prompt-injection warning, and the copyable
+                Langfuse trace ID.
               </p>
             </li>
 
             <li className="border-t border-[#e4e4e7] pt-5">
               <h3 className="text-[15px] font-semibold text-[#111113]">
-                3. Approve to sync HubSpot CRM
+                3. Approve to sync HubSpot
               </h3>
               <p className="mt-2 text-[15px] leading-relaxed text-[#52525b]">
                 Edit the drafted reply on any lead in Needs review and click
-                Approve. The contact upserts to HubSpot with an attached summary
-                Note and logs a new entry in Activity.
+                Approve. The contact updates in HubSpot with an attached summary
+                note and a new audit entry.
               </p>
             </li>
           </ol>
+
+          <div className="mt-10">
+            <StageshowVignette />
+          </div>
         </section>
 
-        {/* n8n, HubSpot, and Observability architecture */}
+        {/* Visual n8n Workflow Topology + Integrations Breakdown */}
         <section className="border-t border-[#ececef] py-16 sm:py-20">
-          <h2 className="text-[20px] font-semibold tracking-[-0.02em] text-[#111113]">
-            Orchestration, CRM sync, and observability
-          </h2>
-          <p className="mt-2 max-w-[62ch] text-[15px] leading-relaxed text-[#52525b]">
-            Deterministic business rules stay inside tested TypeScript while
-            external orchestration, CRM writes, and tracing run cleanly at the
-            edges.
-          </p>
+          <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
+            <div>
+              <h2 className="text-[20px] font-semibold tracking-[-0.02em] text-[#111113]">
+                Orchestration, CRM sync, and tracing
+              </h2>
+              <p className="mt-2 max-w-[62ch] text-[15px] leading-relaxed text-[#52525b]">
+                Core routing logic stays in tested application code, while n8n
+                handles webhook intake and email alerts.
+              </p>
+            </div>
+            <a
+              href={N8N_WORKFLOW_URL}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex shrink-0 items-center gap-1 text-[13px] font-medium text-[#111113] underline decoration-[#d4d4d8] underline-offset-4 transition-colors duration-150 hover:decoration-[#111113]"
+            >
+              <span>View n8n workflow</span>
+              <ArrowUpRight className="h-3.5 w-3.5 text-[#71717a]" />
+            </a>
+          </div>
 
-          <div className="mt-10 divide-y divide-[#ececef] border-t border-b border-[#ececef]">
-            <div className="grid grid-cols-1 gap-4 py-7 sm:grid-cols-[220px_minmax(0,1fr)]">
-              <h3 className="text-[15px] font-semibold text-[#111113]">
-                n8n Cloud workflow
-              </h3>
-              <div className="space-y-2.5 text-[15px] leading-relaxed text-[#52525b]">
-                <p className="max-w-[62ch]">
-                  A published n8n Cloud workflow receives inbound webhooks at{" "}
-                  <code className="font-mono text-[13px] text-[#111113]">
-                    POST /webhook/b2b-lead-triage
-                  </code>
-                  , authenticates to{" "}
-                  <code className="font-mono text-[13px] text-[#111113]">
-                    /api/triage
-                  </code>{" "}
-                  using HTTP Custom Auth (3x retry), and branches with a Switch
-                  v3.5 node into Resend sales alerts, review alerts, or silent
-                  spam archiving, with 502 error handling on every HTTP node.
-                </p>
-                <a
-                  href={N8N_WORKFLOW_URL}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="inline-flex items-center gap-1 text-[13px] font-medium text-[#111113] underline decoration-[#d4d4d8] underline-offset-4 transition-colors duration-150 hover:decoration-[#111113]"
-                >
-                  <span>Inspect workflows/n8n-triage-workflow.json</span>
-                  <ArrowUpRight className="h-3.5 w-3.5 text-[#71717a]" />
-                </a>
+          <div className="mt-8 overflow-x-auto rounded-lg border border-[#ececef] bg-[#fafafa] p-5 sm:p-6">
+            <div className="min-w-[640px]">
+              <div className="grid grid-cols-[1fr_24px_1.15fr_24px_1.05fr_24px_1.35fr] items-center gap-y-2 text-[12px]">
+                <div className="rounded-md border border-[#e4e4e7] bg-[#ffffff] px-3 py-2.5">
+                  <div className="font-medium text-[#111113]">
+                    Inbound Webhook
+                  </div>
+                  <div className="mt-0.5 text-[11px] text-[#71717a]">
+                    n8n Cloud trigger
+                  </div>
+                </div>
+
+                <div className="text-center font-mono text-[#a1a1aa]">→</div>
+
+                <div className="rounded-md border border-[#111113] bg-[#ffffff] px-3 py-2.5">
+                  <div className="font-medium text-[#111113]">
+                    Call Triage API
+                  </div>
+                  <div className="mt-0.5 text-[11px] text-[#71717a]">
+                    Authenticated · 3x retry
+                  </div>
+                </div>
+
+                <div className="text-center font-mono text-[#a1a1aa]">→</div>
+
+                <div className="rounded-md border border-[#e4e4e7] bg-[#ffffff] px-3 py-2.5">
+                  <div className="font-medium text-[#111113]">
+                    Route by Status
+                  </div>
+                  <div className="mt-0.5 text-[11px] text-[#71717a]">
+                    4-way switch
+                  </div>
+                </div>
+
+                <div className="text-center font-mono text-[#a1a1aa]">→</div>
+
+                <div className="space-y-1.5">
+                  <div className="flex items-center justify-between rounded border border-[#e4e4e7] bg-[#ffffff] px-3 py-1.5">
+                    <span className="inline-flex items-center gap-1.5 font-medium text-[#111113]">
+                      <span className="h-1.5 w-1.5 rounded-full bg-[#16a34a]" />
+                      Email Sales Alert
+                    </span>
+                    <span className="text-[11px] text-[#71717a]">Resend</span>
+                  </div>
+                  <div className="flex items-center justify-between rounded border border-[#e4e4e7] bg-[#ffffff] px-3 py-1.5">
+                    <span className="inline-flex items-center gap-1.5 font-medium text-[#111113]">
+                      <span className="h-1.5 w-1.5 rounded-full bg-[#d97706]" />
+                      Email Review Alert
+                    </span>
+                    <span className="text-[11px] text-[#71717a]">Resend</span>
+                  </div>
+                  <div className="flex items-center justify-between rounded border border-[#ececef] bg-[#ffffff] px-3 py-1.5 text-[#71717a]">
+                    <span className="inline-flex items-center gap-1.5">
+                      <span className="h-1.5 w-1.5 rounded-full bg-[#a1a1aa]" />
+                      Silent Spam Archive
+                    </span>
+                    <span className="text-[11px]">No alert</span>
+                  </div>
+                </div>
               </div>
             </div>
+          </div>
 
-            <div className="grid grid-cols-1 gap-4 py-7 sm:grid-cols-[220px_minmax(0,1fr)]">
+          <div className="mt-8 divide-y divide-[#ececef] border-t border-b border-[#ececef]">
+            <div className="grid grid-cols-1 gap-4 py-6 sm:grid-cols-[220px_minmax(0,1fr)]">
               <h3 className="text-[15px] font-semibold text-[#111113]">
-                HubSpot CRM v3 sync
+                HubSpot CRM sync
               </h3>
               <p className="max-w-[62ch] text-[15px] leading-relaxed text-[#52525b]">
-                Qualified auto-routed leads and manually approved leads upsert
-                idempotently by email via{" "}
-                <code className="font-mono text-[13px] text-[#111113]">
-                  /crm/v3/objects/contacts/batch/upsert
-                </code>{" "}
-                with custom properties (
-                <code className="font-mono text-[13px] text-[#111113]">
-                  icp_score
-                </code>
-                ,{" "}
-                <code className="font-mono text-[13px] text-[#111113]">
-                  triage_route
-                </code>
-                ,{" "}
-                <code className="font-mono text-[13px] text-[#111113]">
-                  ai_enrichment_summary
-                </code>
-                ) and an associated HTML Note (type 202) containing the AI
-                enrichment and drafted reply.
+                Qualified leads and human-approved leads sync to HubSpot by
+                email without creating duplicates. Each contact receives custom
+                ICP score, routing destination, and company summary fields, plus
+                an attached note containing the full enrichment and drafted
+                reply.
               </p>
             </div>
 
-            <div className="grid grid-cols-1 gap-4 py-7 sm:grid-cols-[220px_minmax(0,1fr)]">
+            <div className="grid grid-cols-1 gap-4 py-6 sm:grid-cols-[220px_minmax(0,1fr)]">
               <h3 className="text-[15px] font-semibold text-[#111113]">
-                Langfuse OTLP &amp; resilience
+                Langfuse tracing and fallbacks
               </h3>
               <p className="max-w-[62ch] text-[15px] leading-relaxed text-[#52525b]">
-                A dependency-free OpenTelemetry exporter flushes{" "}
-                <code className="font-mono text-[13px] text-[#111113]">
-                  jina_enrichment
-                </code>
-                ,{" "}
-                <code className="font-mono text-[13px] text-[#111113]">
-                  gemini_lead_triage
-                </code>
-                ,{" "}
-                <code className="font-mono text-[13px] text-[#111113]">
-                  deterministic_routing
-                </code>
-                , and{" "}
-                <code className="font-mono text-[13px] text-[#111113]">
-                  hubspot_crm_sync
-                </code>{" "}
-                spans via Next.js{" "}
-                <code className="font-mono text-[13px] text-[#111113]">
-                  after()
-                </code>{" "}
-                without adding response latency.
+                Every lead emits a full OpenTelemetry trace to Langfuse covering
+                website enrichment, Gemini model calls and token counts, routing
+                decisions, and HubSpot sync latency. Traces flush in the
+                background so they do not slow down API responses.
               </p>
             </div>
           </div>
@@ -316,12 +342,9 @@ export default function HomePage() {
             Measured 20-case evaluation results
           </h2>
           <p className="mt-2 max-w-[62ch] text-[15px] leading-relaxed text-[#52525b]">
-            Benchmarked live against{" "}
-            <code className="font-mono text-[13px] text-[#111113]">
-              evals/leads_dataset.json
-            </code>{" "}
-            covering clear ICP leads, spam pitches, ambiguous inquiries, broken
-            URLs, disposable emails, and direct or indirect prompt injections.
+            Tested live against 20 benchmark leads covering clear ICP buyers,
+            spam pitches, vague inquiries, broken websites, disposable emails,
+            and prompt-injection attempts.
           </p>
 
           <div className="mt-8 overflow-x-auto">
@@ -339,8 +362,20 @@ export default function HomePage() {
                     <td className="py-3.5 pr-6 font-medium text-[#111113]">
                       {row.metric}
                     </td>
-                    <td className="py-3.5 pr-6 font-semibold tabular-nums text-[#111113]">
-                      {row.result}
+                    <td className="py-3.5 pr-6">
+                      <div className="flex items-center gap-3">
+                        <span className="min-w-[72px] font-semibold tabular-nums text-[#111113]">
+                          {row.result}
+                        </span>
+                        {row.ratio !== null && (
+                          <div className="hidden h-1.5 w-20 overflow-hidden rounded-full bg-[#ececef] sm:block">
+                            <div
+                              className="h-full bg-[#111113]"
+                              style={{ width: `${row.ratio}%` }}
+                            />
+                          </div>
+                        )}
+                      </div>
                     </td>
                     <td className="py-3.5 text-[13px] text-[#52525b]">
                       {row.detail}
@@ -356,8 +391,8 @@ export default function HomePage() {
       <footer className="border-t border-[#ececef] bg-[#fafafa]">
         <div className="mx-auto flex max-w-5xl flex-col items-start justify-between gap-4 px-6 py-8 text-[13px] text-[#71717a] sm:flex-row sm:items-center">
           <span>
-            Lead Triage · Next.js 15, Gemini Flash, Supabase, n8n, HubSpot CRM
-            v3, Langfuse OTLP
+            Lead Triage · Next.js 15, Gemini Flash, Supabase, n8n, HubSpot CRM,
+            Langfuse
           </span>
           <div className="flex items-center gap-5 font-medium text-[#52525b]">
             <Link
