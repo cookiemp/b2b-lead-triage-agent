@@ -308,7 +308,7 @@ export default function HomePage() {
             </div>
           </div>
 
-          <div className="mt-8 divide-y divide-[#ececef] border-t border-b border-[#ececef]">
+          <div className="mt-8 divide-y divide-[#ececef] border-t border-[#ececef]">
             <div className="grid grid-cols-1 gap-4 py-6 sm:grid-cols-[220px_minmax(0,1fr)]">
               <h3 className="text-[15px] font-semibold text-[#111113]">
                 HubSpot CRM sync
