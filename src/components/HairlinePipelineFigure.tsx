@@ -244,7 +244,7 @@ export function HairlinePipelineFigure() {
   const targetRef = useRef({ tx: 0, ty: 0, hovering: false });
   const currentRef = useRef({ vx: 0, vy: 0 });
   const [pose, setPose] = useState({ vx: 0, vy: 0, pulse: 0 });
-  const [activeId, setActiveId] = useState<StageSpec["id"]>("route");
+  const [activeId, setActiveId] = useState<StageSpec["id"]>("ingest");
   const [isStageHovered, setIsStageHovered] = useState(false);
 
   useEffect(() => {
@@ -297,7 +297,7 @@ export function HairlinePipelineFigure() {
   const yaw = pose.vx * 0.18;
   const pitch = pose.vy * 0.16;
   const originX = 186;
-  const originY = 205;
+  const originY = 190;
   const scale = 39;
 
   const p = (x: number, y: number, z: number): Pt2 =>
@@ -511,7 +511,7 @@ export function HairlinePipelineFigure() {
           className="relative flex min-h-[390px] items-center justify-center p-4 select-none sm:p-6"
         >
           <svg
-            viewBox="0 0 620 410"
+            viewBox="0 0 620 380"
             className="h-auto w-full max-w-[610px]"
             role="img"
             aria-label="Interactive isometric architecture of the four-stage B2B lead triage pipeline"
