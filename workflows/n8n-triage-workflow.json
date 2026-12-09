@@ -12,7 +12,8 @@
       "id": "b2b-webhook-trigger",
       "name": "Inbound Lead Webhook",
       "type": "n8n-nodes-base.webhook",
-      "typeVersion": 2.2,
+      "typeVersion": 2,
+      "webhookId": "b2b-lead-triage-webhook-v1",
       "position": [240, 320]
     },
     {
@@ -26,13 +27,13 @@
         "specifyBody": "json",
         "jsonBody": "={{ JSON.stringify({ name: $(\"Inbound Lead Webhook\").item.json.body?.name ?? $(\"Inbound Lead Webhook\").item.json.name ?? \"\", email: $(\"Inbound Lead Webhook\").item.json.body?.email ?? $(\"Inbound Lead Webhook\").item.json.email ?? \"\", company_url: $(\"Inbound Lead Webhook\").item.json.body?.company_url ?? $(\"Inbound Lead Webhook\").item.json.company_url ?? \"\", message: $(\"Inbound Lead Webhook\").item.json.body?.message ?? $(\"Inbound Lead Webhook\").item.json.message ?? \"\", source: \"n8n\" }) }}",
         "options": {
-          "timeout": 28000
+          "timeout": 35000
         }
       },
       "id": "b2b-call-triage-api",
       "name": "Call Triage API",
       "type": "n8n-nodes-base.httpRequest",
-      "typeVersion": 4.5,
+      "typeVersion": 4.2,
       "position": [528, 320],
       "retryOnFail": true,
       "maxTries": 3,
@@ -125,7 +126,7 @@
       "id": "b2b-status-switch",
       "name": "Route by Triage Status",
       "type": "n8n-nodes-base.switch",
-      "typeVersion": 3.5,
+      "typeVersion": 3.2,
       "position": [800, 320]
     },
     {
@@ -145,7 +146,7 @@
       "id": "b2b-email-sales",
       "name": "Email Sales Alert",
       "type": "n8n-nodes-base.httpRequest",
-      "typeVersion": 4.5,
+      "typeVersion": 4.2,
       "position": [1104, 128],
       "retryOnFail": true,
       "maxTries": 3,
@@ -174,7 +175,7 @@
       "id": "b2b-email-review",
       "name": "Email Review Alert",
       "type": "n8n-nodes-base.httpRequest",
-      "typeVersion": 4.5,
+      "typeVersion": 4.2,
       "position": [1104, 320],
       "retryOnFail": true,
       "maxTries": 3,
@@ -205,7 +206,7 @@
       "id": "b2b-respond-success",
       "name": "Respond Success",
       "type": "n8n-nodes-base.respondToWebhook",
-      "typeVersion": 1.5,
+      "typeVersion": 1.1,
       "position": [1424, 320]
     },
     {
@@ -219,7 +220,7 @@
       "id": "b2b-respond-error",
       "name": "Respond Upstream Error",
       "type": "n8n-nodes-base.respondToWebhook",
-      "typeVersion": 1.5,
+      "typeVersion": 1.1,
       "position": [1424, 624]
     },
     {

@@ -154,7 +154,7 @@ To run this agent inside an n8n workflow without moving deterministic business l
 
 > **Alert ownership:** When `RESEND_API_KEY` + `ALERT_EMAIL_TO` (or `ALERT_WEBHOOK_URL` for Slack/Discord) are configured in Vercel, `src/lib/notify.ts` sends non-blocking alerts inside Next.js `after()` (`3.5s` timeout) for `web_demo` and direct `webhook` leads, and skips `source: "n8n"` leads so n8n owns downstream email orchestration without duplicate notifications.
 >
-> **Hosting note:** Verified live on n8n Cloud (14-day free trial). For a permanent \$0/month setup, host n8n on Render's free web service pointed at Supabase Postgres (so restarts never wipe workflows) with a 10-minute UptimeRobot `/healthz` ping.
+> **Hosting note:** Verified live on self-hosted n8n (Render web service backed by Supabase Postgres for workflow/credential persistence, kept warm with a 10-minute `/healthz` ping).
 
 ---
 
