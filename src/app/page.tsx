@@ -252,7 +252,7 @@ export default function HomePage() {
                   Inbound Webhook
                 </div>
                 <div className="mt-0.5 text-[11px] text-[#71717a]">
-                  n8n Cloud trigger
+                  Self-hosted n8n trigger
                 </div>
               </div>
 
